@@ -1,0 +1,447 @@
+@layer theme, base, antd, components, utilities;
+
+@import "tailwindcss";
+
+/* ==========================================================================
+   Bảng màu Moli — PHẢI khớp lib/theme.ts (antd) và REQUIREMENTS mục 7.1.
+   `--color-*: initial` xoá toàn bộ màu mặc định của Tailwind (blue, red...)
+   để chỉ dùng được đúng các token của thương hiệu.
+   ========================================================================== */
+@theme {
+  --color-*: initial;
+  --color-cream: #FEFAEE;
+  --color-beige: #F4ECDF;
+  --color-line: #EFE8DC;
+  --color-tan: #B8A08A;
+  --color-brown: #533D25;
+  --color-espresso: #3A2B1C;
+  --color-error: #9A4A3A;
+
+  /* Soft UI Evolution: bóng mềm NHIỀU LỚP (1 lớp sát cạnh + 1 lớp toả rộng) —
+     rõ hơn flat nhưng nhẹ hơn neumorphism. Chỉ dùng sắc brown. */
+  --shadow-softer:
+    0 1px 2px rgb(83 61 37 / 0.05),
+    0 10px 28px -18px rgb(83 61 37 / 0.24);
+  --shadow-soft:
+    0 2px 4px rgb(83 61 37 / 0.05),
+    0 22px 44px -26px rgb(83 61 37 / 0.34);
+
+  /* Nature Distilled: easing ease-out tự nhiên */
+  --ease-moli: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@theme inline {
+  --font-sans: var(--font-be-vietnam), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, serif;
+}
+
+:root {
+  /* Chiều cao header cố định — hero dùng để vừa khít 1 màn hình */
+  --header-h: 64px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 76px;
+  }
+}
+
+/* Màn hình rất lớn: phóng nhẹ toàn bộ (mọi kích thước dùng rem) để không bị trống */
+@media (min-width: 1800px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+@media (min-width: 2300px) {
+  html {
+    font-size: 19px;
+  }
+}
+
+/* Khung nội dung chung của mọi section */
+@utility container-moli {
+  width: 100%;
+  max-width: 92rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (width >= 64rem) {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* Card Soft UI dùng chung: bo 16px, viền mảnh trang trí, bóng mềm nhiều lớp */
+@utility card-soft {
+  border-radius: 1rem;
+  border: 1px solid var(--color-line);
+  background-color: var(--color-cream);
+  box-shadow: var(--shadow-softer);
+}
+
+/* Chỉ cho card có hành động (link/nút): nâng 3px + bóng đậm hơn khi rê chuột, 300ms.
+   Dùng thuộc tính `translate` (không phải transform) để không đụng hiệu ứng data-reveal. */
+@utility card-lift {
+  transition:
+    box-shadow 300ms var(--ease-moli),
+    translate 300ms var(--ease-moli);
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow: var(--shadow-soft);
+      translate: 0 -3px;
+    }
+  }
+}
+
+/* Phản hồi khi bấm (micro-interaction) cho nút / thẻ bấm được */
+@utility press {
+  transition-property: scale, background-color, color, border-color, box-shadow;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-moli);
+
+  &:active {
+    scale: 0.97;
+  }
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-espresso);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Không để 1 chữ rơi xuống dòng cuối (kết hợp hàm noWidow trong lib/typography.ts) */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption,
+  blockquote {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-tan);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brown);
+    outline-offset: 3px;
+  }
+}
+
+/* Chặn tràn ngang (vd. phần tử data-reveal="left/right" đang dịch ra ngoài trước khi hiện)
+   – dùng clip thay vì hidden để không tạo vùng cuộn mới, không làm hỏng position: sticky */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(254, 250, 238, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Ẩn thanh cuộn ngang của nhóm tab lọc trên mobile nhưng vẫn cuộn được */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* animation */
+/* `translate` và `box-shadow` dành cho hover của card (card-soft, hover:-translate-y-*):
+   chạy nhanh 300ms và KHÔNG bị trễ theo --reveal-delay (xem .is-revealed bên dưới) */
+[data-reveal] {
+  opacity: 0;
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Lúc ẩn đi thì chạy nhanh, tránh cảm giác nặng nề khi cuộn ngược */
+[data-reveal]:not(.is-revealed) {
+  transition-duration: 0.35s;
+}
+
+[data-reveal='left'] {
+  transform: translateX(-56px);
+}
+
+[data-reveal='right'] {
+  transform: translateX(56px);
+}
+
+[data-reveal='up'] {
+  transform: translateY(40px);
+}
+
+[data-reveal='flip'] {
+  transform: perspective(900px) rotateX(-32deg) translateY(28px);
+  transform-origin: top center;
+}
+
+[data-reveal='grow-x'] {
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+[data-reveal='grow-c'] {
+  transform: scaleX(0);
+  transform-origin: center;
+}
+
+/* Mờ nét + nhích nhẹ lên: dịu hơn blur đứng yên */
+[data-reveal='blur'] {
+  transform: translateY(18px);
+  filter: blur(8px);
+  transition:
+    opacity 1s ease,
+    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+    translate 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1s ease;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  /* thứ tự khớp danh sách transition: opacity, transform, translate, box-shadow, filter */
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0ms, 0ms, var(--reveal-delay, 0ms);
+}
+
+/* Ảnh trong card: phóng to rồi "lắng" về đúng cỡ khi card hiện */
+[data-reveal] .reveal-zoom {
+  transform: scale(1.18);
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-revealed .reveal-zoom {
+  transform: scale(1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Ảnh lớn trong popup bộ sưu tập hiện dần khi chuyển ảnh */
+@keyframes lightbox-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.lightbox-fade {
+  animation: lightbox-fade 0.3s ease-out;
+}
+
+/* Hero: chữ và ảnh hiện dần ngay khi vào trang (không cần JS, không chặn LCP lâu) */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.08);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-rise {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--hero-delay, 0ms);
+}
+
+.hero-settle {
+  animation: hero-settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Hero: khung oval đứng yên, CHỈ ảnh bên trong đi theo con trỏ chuột
+   (biến --mx/--my ∈ [-1, 1] do PointerFollow cập nhật).
+   Dùng thuộc tính `translate`/`scale` riêng — không đè `transform` của hero-settle.
+   Khi theo chuột ảnh phóng 1.15 → dư 7.5% mỗi cạnh, nên dịch tối đa 6.5% để không lộ mép khung. */
+.follow-photo {
+  scale: 1.02;
+  translate: calc(var(--mx, 0) * 6.5%) calc(var(--my, 0) * 6.5%);
+  transition:
+    translate 700ms var(--ease-moli),
+    scale 700ms var(--ease-moli);
+}
+
+[data-follow='on'] .follow-photo {
+  scale: 1.15;
+}
+
+/* BounceCards — thẻ ảnh xoè quạt, bật nảy khi rê/chạm (bộ sưu tập theo nhóm phong cách).
+   Vị trí/xoay/phóng do JS ghi vào `transform`; viền kem, bóng nâu theo bảng màu Moli. */
+.bounce-cards {
+  position: relative;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.bounce-cards__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--bounce-cards-size);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 6px solid var(--color-cream);
+  border-radius: 1.25rem;
+  background: var(--color-cream);
+  box-shadow: var(--shadow-softer);
+  transform: translate(-50%, -50%) scale(0);
+  transition: box-shadow 0.3s ease;
+  will-change: transform;
+}
+
+.bounce-cards__card[data-active] {
+  box-shadow: var(--shadow-soft);
+}
+
+.bounce-cards__card--clickable {
+  cursor: zoom-in;
+}
+
+.bounce-cards__card--clickable:focus-visible {
+  outline: 2px solid var(--color-brown);
+  outline-offset: 3px;
+}
+
+.bounce-cards__card img {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Hero: băng rôn chữ dọc chạy lặp từ trên xuống. Hai bản giống hệt xếp chồng → dịch -50% → 0 là liền mạch.
+   Dùng `translate` riêng (không đụng transform). Giảm chuyển động: CSS chung bên dưới dừng animation. */
+@keyframes hero-marquee {
+  from {
+    translate: 0 -50%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+.hero-marquee {
+  animation: hero-marquee 45s linear infinite;
+  will-change: translate;
+}
+
+/* About: hoạ tiết hoa & ảnh polaroid "nổi bồng bềnh trên mặt nước" — nhấp nhô + nghiêng nhẹ, lặp chậm.
+   Dùng `transform` để cộng dồn với `rotate`/`translate` (Tailwind) đang đặt độ nghiêng của phần tử. */
+@keyframes float-water {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(3px, -8px, 0) rotate(1.2deg);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(-3px, -6px, 0) rotate(-1.2deg);
+  }
+}
+
+.float-water {
+  animation: float-water 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.float-water-slow {
+  animation: float-water 9s ease-in-out -3s infinite;
+  will-change: transform;
+}
+
+@media (scripting: none) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+
+  [data-reveal] .reveal-zoom {
+    transform: none;
+    transition: none;
+  }
+
+  .lightbox-fade,
+  .hero-rise,
+  .hero-settle,
+  .float-water,
+  .float-water-slow {
+    animation: none;
+  }
+
+  /* Tắt mọi dịch chuyển khi rê / bấm (card nâng, nút nhún, ảnh phóng) — chỉ giữ đổi màu */
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
