@@ -7,7 +7,7 @@ import { siteConfig } from '@/lib/site-config'
 
 /**
  * Section 6 — Lens Hàn Quốc (F4), lưới sản phẩm theo ảnh tham chiếu: 4 cột bằng nhau trên desktop.
- * Mỗi thẻ: ảnh vuông, nhãn tông màu (trái trên), tên trái — giá phải, nút "Hỏi mua qua Zalo" ở cuối thẻ.
+ * Mỗi thẻ: ảnh vuông, tên trái — giá phải, nút "Hỏi mua qua Zalo" ở cuối thẻ.
  * Không giỏ hàng / yêu thích / "Mua ngay" (ngoài phạm vi), không lời khuyên y tế.
  */
 export function LensSection() {
@@ -31,13 +31,6 @@ export function LensSection() {
                   sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
                   className="object-cover transition-transform duration-700 ease-moli group-hover:scale-[1.05]"
                 />
-                {/* Nhãn tông màu (thay cho "Best Seller/New" — không có số liệu bán hàng nên không khẳng định) */}
-                <span
-                  title={lens.tone}
-                  className="absolute left-2 top-2 max-w-[calc(100%-1rem)] truncate rounded-full bg-cream/90 px-2.5 py-1 text-[0.75rem] font-medium leading-none text-brown sm:left-3 sm:top-3"
-                >
-                  {lens.tone}
-                </span>
               </div>
               {/* Điện thoại: tên và giá xếp dọc (cột hẹp); từ sm: tên trái — giá phải như ảnh tham chiếu */}
               <div className="mt-3 flex flex-1 flex-col gap-0.5 px-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">

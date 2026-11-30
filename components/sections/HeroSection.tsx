@@ -51,15 +51,16 @@ export function HeroSection() {
 
       <div className="lg:container-moli lg:grid lg:min-h-[min(calc(100svh-var(--header-h)),760px)] lg:grid-cols-[1fr_auto_1fr] lg:items-center">
         {/* ——— Trái: tiêu đề + nút ——— */}
-        <div className="px-4 pt-8 pb-10 sm:px-6 sm:pt-12 lg:px-0 lg:py-16 lg:pr-12 xl:pr-16">
+        {/* Tablet (md → trước lg): căn giữa theo chiều ngang; desktop trở lại căn trái */}
+        <div className="px-4 pt-8 pb-10 sm:px-6 sm:pt-12 md:text-center lg:px-0 lg:py-16 lg:pr-12 lg:text-left xl:pr-16">
           <h1
             id="hero-title"
-            className="hero-rise mt-4 max-w-[520px] font-serif text-[2.5rem] font-medium leading-[1.06] text-brown sm:text-[3.25rem] lg:text-[clamp(2.75rem,3.7vw,4.25rem)]"
+            className="hero-rise mt-4 max-w-[520px] md:mx-auto lg:mx-0 font-serif text-[2.5rem] font-medium leading-[1.06] text-brown sm:text-[3.25rem] lg:text-[clamp(2.75rem,3.7vw,4.25rem)]"
             style={delay(120)}
           >
             <WarpText text={noWidow('Móng kiểu Hàn nhẹ nhàng, tinh tế giữa lòng Đà Lạt')} />
           </h1>
-          <div className="hero-rise mt-7 flex gap-3 lg:mt-10" style={delay(260)}>
+          <div className="hero-rise mt-7 flex gap-3 md:justify-center lg:mt-10 lg:justify-start" style={delay(260)}>
             <ButtonLink href={bookingHref} className="flex-1 px-4 sm:flex-none sm:px-8">
               Đặt lịch ngay
             </ButtonLink>
@@ -91,20 +92,20 @@ export function HeroSection() {
         </div>
 
         {/* ——— Phải (nền tan): thương hiệu + mô tả — chỉ chữ espresso đặc ——— */}
-        <div className="bg-tan px-4 pt-10 pb-16 sm:px-6 lg:bg-transparent lg:px-0 lg:py-16 lg:pl-12 xl:pl-16">
+        <div className="bg-tan px-4 pt-10 pb-16 sm:px-6 md:text-center lg:bg-transparent lg:px-0 lg:py-16 lg:pl-12 lg:text-left xl:pl-16">
           <p
             className="hero-rise font-serif text-[2.25rem] font-medium uppercase leading-none tracking-[0.06em] text-espresso sm:text-[2.75rem] lg:text-[clamp(2.5rem,3.4vw,3.75rem)]"
             style={delay(320)}
           >
             <WarpText text={siteConfig.slogan} pointerInfluence={0.4} />
           </p>
-          <p className="hero-rise mt-5 max-w-[360px] text-[1rem] leading-relaxed text-espresso lg:mt-6" style={delay(420)}>
+          <p className="hero-rise mt-5 max-w-[360px] md:mx-auto lg:mx-0 text-[1rem] leading-relaxed text-espresso lg:mt-6" style={delay(420)}>
             {noWidow(
               'Moli chăm chút từng bộ móng nude, ánh nhũ, tráng gương theo phong cách Hàn Quốc — nhẹ nhàng, sang trọng cho cả ngày thường lẫn khi đi chơi.',
             )}
           </p>
           <p
-            className="hero-rise mt-6 max-w-[320px] border-t border-espresso/30 pt-4 text-[0.875rem] text-espresso"
+            className="hero-rise mt-6 max-w-[320px] md:mx-auto lg:mx-0 border-t border-espresso/30 pt-4 text-[0.875rem] text-espresso"
             style={delay(520)}
           >
             Làm nail · Lens Hàn Quốc · Đào tạo học viên

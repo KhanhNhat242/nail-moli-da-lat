@@ -32,7 +32,7 @@ export const contactHref = sectionHref('lien-he')
 
 const item = (label: string, id: SectionId): NavItem => ({ label, id, href: sectionHref(id) })
 
-/** Menu chính (header + menu di động). "Đặt lịch" là nút riêng bên phải header. */
+/** Menu chính — dùng chung cho header, menu di động và mục "Khám phá" ở footer. "Đặt lịch" là nút riêng bên phải header. */
 export const navItems: NavItem[] = [
   item('Giới thiệu', 'gioi-thieu'),
   item('Bảng giá', 'bang-gia'),
@@ -40,12 +40,6 @@ export const navItems: NavItem[] = [
   item('Lens Hàn Quốc', 'lens'),
   item('Khóa học', 'khoa-hoc'),
   item('Liên hệ', 'lien-he'),
-]
-
-/** Liên kết nhanh ở footer */
-export const footerNavItems: NavItem[] = [
-  ...navItems,
-  item('Đặt lịch', 'dat-lich'),
 ]
 
 /** Đặt lịch kèm mẫu móng đã chọn ở bộ sưu tập — form ở #dat-lich tự điền mẫu */

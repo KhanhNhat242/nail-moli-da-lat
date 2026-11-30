@@ -30,29 +30,30 @@ export function AboutSection() {
           <FlowerLineArt className="h-full text-brown/40" />
         </div>
         {/* ——— Trái: chữ ——— */}
-        <div className="lg:col-span-6 xl:col-span-6">
+        {/* Tablet (md → trước lg): khối chữ căn giữa theo chiều ngang; desktop trở lại căn trái */}
+        <div className="md:text-center lg:col-span-6 lg:text-left xl:col-span-6">
           <p className="font-serif text-[1.375rem] italic text-brown lg:text-[1.625rem]">{aboutTagline}</p>
 
           <h2 id="gioi-thieu-title" className="mt-2 font-serif text-brown">
             <span className="block text-[5.5rem] font-medium leading-[0.85] tracking-[0.02em] sm:text-[7.5rem] lg:text-[clamp(7rem,10vw,10rem)]">
               MOLI
             </span>
-            <span className="-mt-1 block pl-[30%] text-[3.5rem] italic leading-none sm:text-[4.5rem] lg:text-[clamp(4rem,5.6vw,5.75rem)]">
+            <span className="-mt-1 block pl-[30%] md:pl-0 lg:pl-[30%] text-[3.5rem] italic leading-none sm:text-[4.5rem] lg:text-[clamp(4rem,5.6vw,5.75rem)]">
               nail
             </span>
             <span className="sr-only"> Đà Lạt</span>
           </h2>
 
-          <p className="mt-7 max-w-[540px] text-base leading-relaxed text-espresso/85 lg:text-[1.0625rem]">
+          <p className="mt-7 max-w-[540px] md:mx-auto lg:mx-0 text-base leading-relaxed text-espresso/85 lg:text-[1.0625rem]">
             {noWidow(aboutIntro)}
           </p>
 
           {/* 4 USP: lưới 2×2, đường kẻ chữ thập ở giữa (dọc giữa 2 cột, ngang giữa 2 dòng); điện thoại: 1 cột, kẻ ngang */}
-          <ul className="mt-6 grid max-w-[600px] sm:grid-cols-2">
+          <ul className="mt-6 grid max-w-[600px] sm:grid-cols-2 md:mx-auto lg:mx-0">
             {usps.map((usp) => (
               <li
                 key={usp.title}
-                className="flex items-center border-b border-dashed border-brown/30 py-5 last:border-b-0 sm:odd:border-r sm:odd:pr-6 sm:even:pl-6 sm:nth-[n+3]:border-b-0"
+                className="flex items-center md:justify-center lg:justify-start border-b border-dashed border-brown/30 py-5 last:border-b-0 sm:odd:border-r sm:odd:pr-6 sm:even:pl-6 sm:nth-[n+3]:border-b-0"
               >
                 <h3 className="text-[0.9375rem] font-semibold uppercase leading-snug tracking-[0.08em] text-brown sm:text-base">
                   {usp.title}

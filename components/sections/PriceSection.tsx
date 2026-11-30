@@ -1,42 +1,53 @@
 import Image from 'next/image'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { FlowerLineArt } from '@/components/ui/FlowerLineArt'
-import { priceGroups, type PriceItem } from '@/data/nail-prices'
+import type { CSSProperties } from 'react'
+import { priceGroups, type PriceGroup, type PriceItem } from '@/data/nail-prices'
 import { formatPrice } from '@/lib/format'
 import { bookingHref } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { noWidow } from '@/lib/typography'
 
+/** Giá bên phải dòng; chữ "từ" / đơn vị nằm nhỏ phía dưới (kiểu "ONWARDS" trên bảng giá tham chiếu) */
 function PriceValue({ item }: { item: PriceItem }) {
-  if (item.price === null) return <span className="whitespace-nowrap text-brown">Liên hệ</span>
+  if (item.price === null) return <span className="whitespace-nowrap text-right font-medium text-brown">Liên hệ</span>
+  const sub = [item.from && 'từ', item.unit].filter(Boolean).join(' ')
   return (
-    <span className="whitespace-nowrap text-brown">
-      {item.from && <span className="mr-1 text-[0.8125rem] text-espresso/80">từ</span>}
-      <span className="font-medium tabular-nums">{formatPrice(item.price)}</span>
-      {item.unit && <span className="ml-1 text-[0.8125rem] text-espresso/80">{item.unit}</span>}
+    <span className="flex flex-col items-end whitespace-nowrap text-right leading-tight">
+      <span className="font-serif text-[1.375rem] font-semibold tabular-nums text-brown">{formatPrice(item.price)}</span>
+      {sub && <span className="text-[0.6875rem] uppercase tracking-[0.08em] text-espresso/75">{sub}</span>}
     </span>
   )
 }
 
-/** Dòng chữ chạy vòng tròn cạnh tiêu đề (kiểu "NAIL ESSENCE" trên menu tham chiếu) — thuần trang trí */
-function CircleText({ text }: { text: string }) {
+/**
+ * Chia nhóm giá vào 2 cột (desktop). Cột trái kết thúc bằng khối hành động, cột phải kết thúc bằng
+ * "Đính đá & charm" — hai thẻ cuối được giãn để đáy 2 cột bằng nhau. Nhóm mới thêm vào data sẽ vào cột phải.
+ */
+const LEFT_IDS = ['son-gel', 've-nghe-thuat']
+const RIGHT_LAST_ID = 'dinh-da'
+const leftColumn = priceGroups.filter((g) => LEFT_IDS.includes(g.id))
+const rightColumn = [
+  ...priceGroups.filter((g) => !LEFT_IDS.includes(g.id) && g.id !== RIGHT_LAST_ID),
+  ...priceGroups.filter((g) => g.id === RIGHT_LAST_ID),
+]
+
+/** Đường kẻ mảnh hai bên một dấu ✦ dưới tiêu đề — thuần trang trí */
+function TitleDivider() {
   return (
-    <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false" className="size-24 text-brown/80 sm:size-28 lg:size-32">
-      <defs>
-        <path id="gia-vong-chu" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1 -88 0" />
-      </defs>
-      <text className="fill-current font-sans text-[9px] font-medium uppercase">
-        {/* textLength = chu vi (2π·44) → chữ trải đều kín vòng */}
-        <textPath href="#gia-vong-chu" textLength={276} lengthAdjust="spacing">{`${text} ✦ ${text} ✦ `}</textPath>
-      </text>
-    </svg>
+    <span aria-hidden="true" className="mt-4 flex items-center gap-3 text-tan">
+      <span className="h-px w-16 bg-tan sm:w-24" />
+      <span className="text-sm">✦</span>
+      <span className="h-px w-16 bg-tan sm:w-24" />
+    </span>
   )
 }
 
 /**
  * Section 4 — Bảng giá nail (F1), bố cục theo ảnh tham chiếu "price list" (REQUIREMENTS 8.1 #4):
- * tiêu đề lớn căn giữa kèm vòng chữ trang trí; mỗi nhóm giá là một hàng gồm ảnh móng tròn + khối
- * tiêu đề kẻ hai đường mảnh trên/dưới và danh sách tên — giá; ảnh đổi bên trái/phải xen kẽ theo hàng.
+ * tiêu đề lớn căn giữa; mỗi nhóm giá là một thẻ viền bo góc với nhãn tiêu đề dạng viên thuốc
+ * (ảnh móng tròn bên trái), danh sách tên — giá; các thẻ xếp 2 cột kiểu masonry, khối hành động
+ * nổi bật nằm cuối cột như ô "shipping" của ảnh tham chiếu.
  */
 export function PriceSection() {
   return (
@@ -46,17 +57,15 @@ export function PriceSection() {
       <FlowerLineArt className="pointer-events-none absolute -right-4 bottom-0 -z-10 hidden h-72 text-tan/70 lg:block" />
 
       <div className="container-moli">
-        {/* ——— Tiêu đề + vòng chữ ——— */}
-        <header className="mx-auto mb-12 flex max-w-[760px] flex-col items-center text-center lg:mb-16">
-          <div className="flex items-center gap-3 sm:gap-5">
-            <h2
-              id="bang-gia-title"
-              className="font-serif text-[2.75rem] font-medium uppercase leading-none tracking-[0.04em] text-brown sm:text-[3.75rem] lg:text-[4.75rem]"
-            >
-              Bảng giá
-            </h2>
-            <CircleText text={siteConfig.name} />
-          </div>
+        {/* ——— Tiêu đề căn giữa ——— */}
+        <header className="mx-auto mb-10 flex max-w-[760px] flex-col items-center text-center lg:mb-14">
+          <h2
+            id="bang-gia-title"
+            className="font-serif text-[3rem] font-medium uppercase leading-none tracking-[0.04em] text-brown sm:text-[4rem] lg:text-[5rem]"
+          >
+            Bảng giá
+          </h2>
+          <TitleDivider />
           {/* TODO(DEMO-DATA): xác nhận với khách — đang là giá mẫu (Q1) */}
           <p className="mt-4 max-w-[560px] text-[0.9375rem] leading-relaxed text-espresso/85">
             <strong className="font-medium text-brown">Giá tham khảo.</strong>{' '}
@@ -64,64 +73,82 @@ export function PriceSection() {
           </p>
         </header>
 
-        {/* ——— Các nhóm giá: lưới 2 cột (mỗi cột một nhóm), ảnh tròn đặt đối xứng ra mép ngoài;
-            nhóm lẻ cuối cùng nằm giữa hàng ——— */}
-        <div className="grid gap-14 md:grid-cols-2 md:gap-x-10 lg:gap-x-16 lg:gap-y-20">
-          {priceGroups.map((group, i) => {
-            const flip = i % 2 === 1
-            const lastAlone = i === priceGroups.length - 1 && priceGroups.length % 2 === 1
-            return (
-              <article
-                key={group.id}
-                aria-labelledby={`gia-${group.id}`}
-                className={`flex flex-col gap-5 lg:items-start lg:gap-8 ${flip ? 'lg:flex-row-reverse' : 'lg:flex-row'} ${
-                  lastAlone ? 'md:col-span-2 md:mx-auto md:w-[calc(50%-1.25rem)] lg:w-[calc(50%-2rem)]' : ''
-                }`}
-              >
-                {/* Ảnh móng tròn */}
-                <div
-                  className={`relative size-32 shrink-0 overflow-hidden rounded-full shadow-soft ring-1 ring-tan/70 ring-offset-4 ring-offset-beige sm:size-36 lg:size-40 ${
-                    flip ? 'self-end lg:self-auto' : 'self-start lg:self-auto'
-                  }`}
-                >
-                  <Image src={group.image.src} alt={group.image.alt} fill sizes="160px" className="object-cover" />
-                </div>
-
-                {/* Tiêu đề kẻ đường trên/dưới + danh sách */}
-                <div className="min-w-0 flex-1">
-                  <h3
-                    id={`gia-${group.id}`}
-                    className="border-y border-tan py-2 font-serif text-[1.75rem] font-medium uppercase leading-tight tracking-[0.08em] text-brown sm:text-[2rem]"
-                  >
-                    {group.title}
-                  </h3>
-                  <p className="mt-3 text-[0.875rem] leading-relaxed text-espresso/80">{noWidow(group.description)}</p>
-
-                  <ul className="mt-3">
-                    {group.items.map((item) => (
-                      <li key={item.name} className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 py-2 text-[0.9375rem] sm:text-base">
-                        <span className="min-w-0 text-espresso">
-                          {item.name}
-                          {item.note && <span className="mt-0.5 block text-[0.8125rem] text-espresso/80">{item.note}</span>}
-                        </span>
-                        <PriceValue item={item} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            )
-          })}
-        </div>
-
-        {/* ——— Hành động ——— */}
-        <div className="mt-14 flex flex-col justify-center gap-3 sm:flex-row lg:mt-20">
-          <ButtonLink href={bookingHref}>Đặt lịch ngay</ButtonLink>
-          <ButtonLink href={siteConfig.zalo} external variant="outline">
-            Nhắn Zalo báo giá
-          </ButtonLink>
+        {/* ——— Các thẻ nhóm giá: 2 cột tường minh (md+), thẻ cuối mỗi cột giãn ra để đáy 2 cột thẳng hàng.
+            Điện thoại: cột dùng `display: contents` để mọi thẻ thành một danh sách, sắp theo thứ tự dữ liệu
+            (biến --o), khối hành động luôn nằm cuối ——— */}
+        <div className="mx-auto flex max-w-[1040px] flex-col gap-6 md:grid md:grid-cols-2 lg:gap-8">
+          <div className="contents md:flex md:flex-col md:gap-6 lg:gap-8">
+            {leftColumn.map((group) => (
+              <PriceCard key={group.id} group={group} />
+            ))}
+            <BookingCard />
+          </div>
+          <div className="contents md:flex md:flex-col md:gap-6 lg:gap-8">
+            {rightColumn.map((group, i) => (
+              <PriceCard key={group.id} group={group} grow={i === rightColumn.length - 1} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
+  )
+}
+
+/** Thẻ một nhóm giá */
+function PriceCard({ group, grow = false }: { group: PriceGroup; grow?: boolean }) {
+  return (
+    <article
+      aria-labelledby={`gia-${group.id}`}
+      style={{ '--o': priceGroups.indexOf(group) } as CSSProperties}
+      className={`order-(--o) rounded-2xl border border-tan/60 bg-cream/70 p-5 shadow-softer sm:p-6 md:order-none ${grow ? 'md:flex-1' : ''}`}
+    >
+      {/* Nhãn tiêu đề: ảnh tròn chồng lên viên thuốc nâu */}
+      <div className="flex items-center">
+        <div className="relative z-10 size-16 shrink-0 overflow-hidden rounded-full bg-cream ring-1 ring-tan ring-offset-2 ring-offset-cream sm:size-[4.5rem]">
+          <Image src={group.image.src} alt={group.image.alt} fill sizes="72px" className="object-cover" />
+        </div>
+        <h3
+          id={`gia-${group.id}`}
+          className="-ml-5 flex min-h-11 flex-1 items-center rounded-r-full bg-brown py-2 pl-8 pr-5 font-serif text-[1.25rem] font-medium uppercase leading-tight tracking-[0.1em] text-cream sm:text-[1.375rem]"
+        >
+          {group.title}
+        </h3>
+      </div>
+
+      <p className="mt-4 text-[0.875rem] leading-relaxed text-espresso/80">{noWidow(group.description)}</p>
+
+      <ul className="mt-2 divide-y divide-dashed divide-tan/50">
+        {group.items.map((item) => (
+          <li key={item.name} className="grid grid-cols-[auto_1fr_auto] items-center gap-x-3 py-3 text-[0.9375rem] sm:text-base">
+            <span aria-hidden="true" className="text-[0.625rem] text-tan">
+              ✦
+            </span>
+            <span className="min-w-0 text-espresso">
+              {item.name}
+              {item.note && <span className="mt-0.5 block text-[0.8125rem] text-espresso/80">{item.note}</span>}
+            </span>
+            <PriceValue item={item} />
+          </li>
+        ))}
+      </ul>
+    </article>
+  )
+}
+
+/** Khối hành động nổi bật (vị trí ô "shipping" của ảnh tham chiếu) — cuối cột trái, giãn cho đáy thẳng hàng cột phải */
+function BookingCard() {
+  return (
+    <div className="order-last flex flex-col justify-center rounded-2xl border border-tan/60 bg-cream p-5 text-center shadow-softer sm:p-6 md:order-none md:flex-1">
+      <p className="font-serif text-[1.5rem] font-medium leading-snug text-brown">{noWidow('Bạn đã có mẫu ưng ý?')}</p>
+      <p className="mt-2 text-[0.875rem] leading-relaxed text-espresso/80">
+        {noWidow('Đặt lịch trước để Moli chuẩn bị chu đáo cho bạn.')}
+      </p>
+      <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row md:flex-col lg:flex-row">
+        <ButtonLink href={bookingHref}>Đặt lịch ngay</ButtonLink>
+        <ButtonLink href={siteConfig.zalo} external variant="outline">
+          Nhắn Zalo báo giá
+        </ButtonLink>
+            </div>
+          </div>
   )
 }

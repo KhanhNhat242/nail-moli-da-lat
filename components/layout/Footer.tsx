@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { ClockIcon, MailIcon, MapPinIcon, PhoneIcon } from '@/components/ui/Icons'
-import { footerNavItems } from '@/lib/navigation'
+import { MailIcon, MapPinIcon, PhoneIcon } from '@/components/ui/Icons'
+import { navItems } from '@/lib/navigation'
 import { siteConfig } from '@/lib/site-config'
 import { noWidow } from '@/lib/typography'
 
@@ -10,7 +10,6 @@ export function Footer() {
     { icon: MapPinIcon, label: siteConfig.address.full, href: siteConfig.maps.link, external: true },
     { icon: PhoneIcon, label: `${siteConfig.phone.display} (Gọi / Zalo)`, href: siteConfig.phone.href },
     { icon: MailIcon, label: siteConfig.email, href: `mailto:${siteConfig.email}` },
-    { icon: ClockIcon, label: siteConfig.openingHours },
   ]
 
   return (
@@ -43,7 +42,7 @@ export function Footer() {
           <nav aria-label="Liên kết nhanh" className="lg:col-span-3">
             <h2 className="text-xs font-medium uppercase tracking-[0.28em] text-brown/80">Khám phá</h2>
             <ul className="mt-4 grid grid-cols-2 gap-x-6 lg:grid-cols-1">
-              {footerNavItems.map((item) => (
+              {navItems.map((item) => (
                 <li key={item.id}>
                   <Link href={item.href} className="inline-flex min-h-11 items-center text-[0.9375rem] text-espresso/85 transition-colors hover:text-brown">
                     {item.label}
@@ -84,9 +83,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-line pt-6 pr-16 text-[0.8125rem] text-espresso/70 sm:flex-row sm:items-center sm:justify-between lg:pr-20">
+        {/* Đệm đều hai bên để chữ căn giữa thật mà không bị nút liên hệ nổi (góc phải dưới) che */}
+        <div className="mt-10 border-t border-line px-16 pt-6 text-center text-[0.8125rem] text-espresso/70 lg:px-20">
           <p>© {siteConfig.name}. Bảo lưu mọi quyền.</p>
-          <p>{noWidow(siteConfig.address.short)}</p>
         </div>
       </div>
     </footer>
