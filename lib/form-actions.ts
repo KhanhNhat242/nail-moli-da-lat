@@ -31,6 +31,7 @@ export async function submitBooking(raw: BookingInput): Promise<FormResult<Booki
     date: text(raw?.date),
     time: text(raw?.time),
     note: text(raw?.note),
+    consent: raw?.consent === true,
   }
 
   const errors = validateBooking(input, {

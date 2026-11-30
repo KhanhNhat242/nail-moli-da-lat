@@ -182,7 +182,7 @@ Phân loại sơ bộ (dev kiểm tra lại khi gắn tag cho bộ sưu tập):
 |---|---|---|
 | F1 | **Bảng giá nail** | Dịch vụ nail theo nhóm (sơn gel, vẽ, đính đá, mẫu theo mùa…) kèm giá. Ghi rõ "Giá tham khảo" khi còn là dữ liệu mẫu. CTA "Đặt lịch". |
 | F2 | **Bộ sưu tập mẫu móng** | Lưới ảnh mẫu móng; lọc theo phong cách (tất cả / nude / ánh nhũ – tráng gương / đính đá / vẽ nghệ thuật / theo mùa); bấm xem ảnh lớn (lightbox). CTA "Đặt lịch mẫu này". |
-| F3 | **Đặt lịch online** | Form: họ tên\*, SĐT\*, dịch vụ, ngày, giờ, ghi chú. Validate client + server. Thông báo gửi / thành công / lỗi bằng tiếng Việt. Luôn kèm phương án dự phòng "Gọi / Zalo". |
+| F3 | **Đặt lịch online** | Form: họ tên\*, SĐT\*, dịch vụ, ngày, giờ, ghi chú, ô xác nhận\* (Moli cam kết bảo mật thông tin khách cung cấp và chỉ dùng đúng mục đích theo quy định pháp luật — phải tick mới gửi được). Validate client + server. Thông báo gửi / thành công / lỗi bằng tiếng Việt. Luôn kèm phương án dự phòng "Gọi / Zalo". |
 | F4 | **Trang lens Hàn** | Danh sách mẫu lens: ảnh, tên, giá (và thông tin mô tả trung tính như màu/độ dãn nếu khách cung cấp). Mỗi mẫu có **nút "Hỏi mua qua Zalo"**. Không giỏ hàng, không "Mua ngay", không thanh toán. Không đưa lời khuyên / khẳng định y tế. |
 | F5 | **Trang khóa học nail** | Nội dung khóa học, đối tượng, học phí, **form đăng ký học** (họ tên\*, SĐT\*, khóa quan tâm, ghi chú) — cùng quy tắc validate/thông báo như F3. |
 | F6 | **Liên hệ nhanh** | Nút **Gọi**, **Zalo**, **Messenger** nổi/cố định trên **mọi trang**, luôn thấy trên mobile, vùng chạm ≥ 44px. |

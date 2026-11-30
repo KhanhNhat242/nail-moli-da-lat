@@ -89,6 +89,13 @@ export type BookingInput = {
   date?: string
   time?: string
   note?: string
+  /** Khách đã tick ô xác nhận bảo mật thông tin */
+  consent: boolean
+}
+
+/** Ô xác nhận bảo mật thông tin — bắt buộc tick */
+export function validateConsent(value: unknown): string | null {
+  return value === true ? null : 'Bạn vui lòng tick xác nhận để gửi yêu cầu.'
 }
 
 export function validateBooking(
@@ -103,6 +110,7 @@ export function validateBooking(
     date: validateDate(input.date, opts.today),
     time: validateTime(input.time),
     note: validateNote(input.note),
+    consent: validateConsent(input.consent),
   })
 }
 

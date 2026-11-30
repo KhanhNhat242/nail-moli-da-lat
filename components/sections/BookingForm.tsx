@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useState, useTransition } from 'react'
-import { Button, DatePicker, Form, Input, Select, TimePicker, type DatePickerProps } from 'antd'
+import { Button, Checkbox, DatePicker, Form, Input, Select, TimePicker, type DatePickerProps } from 'antd'
 import { CloseIcon } from '@/components/ui/Icons'
 import { FormErrorMessage, FormResultPanel } from '@/components/ui/FormResultPanel'
 import { findGalleryItem } from '@/data/nail-gallery'
@@ -16,6 +16,7 @@ import {
   NOTE_MAX,
   formatPhoneInput,
   todayInVietnam,
+  validateConsent,
   validateName,
   validateNote,
   validatePhone,
@@ -33,9 +34,10 @@ type Values = {
   date?: Dayjs
   time?: Dayjs
   note?: string
+  consent?: boolean
 }
 
-const FIELDS = ['name', 'phone', 'service', 'date', 'time', 'note'] as const
+const FIELDS = ['name', 'phone', 'service', 'date', 'time', 'note', 'consent'] as const
 
 /** Form đặt lịch (F3) — validate ở client (rules) và server (Server Action submitBooking) */
 export function BookingForm() {
@@ -62,6 +64,7 @@ export function BookingForm() {
           date: values.date?.format('YYYY-MM-DD'),
           time: values.time?.format('HH:mm'),
           note: values.note,
+          consent: values.consent === true,
         })
         setResult(res)
         if (res.status === 'error' && res.errors) {
@@ -193,12 +196,22 @@ export function BookingForm() {
         />
       </Form.Item>
 
+      {/* Bắt buộc tick mới gửi được — kiểm tra cả client (rule) và server (validateConsent) */}
+      <Form.Item<Values>
+        name="consent"
+        valuePropName="checked"
+        validateTrigger="onChange"
+        rules={[toRule(validateConsent)]}
+      >
+        <Checkbox className="text-[0.875rem] leading-relaxed text-espresso/80">
+          Tôi đồng ý cung cấp thông tin để Moli liên hệ xác nhận lịch. Moli cam kết bảo mật thông tin bạn cung cấp
+          và chỉ sử dụng đúng mục đích, theo quy định của pháp luật.
+        </Checkbox>
+      </Form.Item>
+
       <Button type="primary" htmlType="submit" shape="round" block loading={pending} className="mt-2">
         {pending ? 'Đang gửi…' : 'Gửi yêu cầu đặt lịch'}
       </Button>
-      <p className="mt-3 text-center text-[0.8125rem] text-espresso/70">
-        Ô có dấu * là bắt buộc. Moli chỉ dùng số điện thoại để liên hệ xác nhận lịch.
-      </p>
     </Form>
   )
 }

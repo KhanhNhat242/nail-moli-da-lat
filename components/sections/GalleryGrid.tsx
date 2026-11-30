@@ -37,6 +37,8 @@ const BENTO_CELLS = [
 ]
 
 const clampNum = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v))
+/** Phần tối thiểu mỗi thẻ lộ ra trên mobile (px) */
+const MOBILE_STEP = 46
 
 /**
  * Sân khấu BounceCards cho từng nhóm phong cách: đo bề rộng thật rồi tính cỡ thẻ, độ xoè,
@@ -55,9 +57,19 @@ function BounceStage({ items, onOpen }: { items: typeof nailGallery; onOpen: (in
   }, [])
 
   const n = items.length
-  const card = Math.round(clampNum(width * (width >= 1024 ? 0.22 : width >= 640 ? 0.3 : 0.46), 140, 300))
-  // Chừa chỗ cho khoảng đẩy ở hai mép để thẻ ngoài cùng khi bị đẩy vẫn nằm trong khung
-  const push = Math.round(Math.min(card * (width >= 640 ? 0.55 : 0.35), 160))
+  let card: number
+  let push: number
+  if (width < 640) {
+    // Mobile: thu nhỏ thẻ theo số ảnh để mỗi thẻ lộ ra ≥ MOBILE_STEP (đủ vùng chạm 44px),
+    // tránh cả cụm dồn sát nhau; khoảng đẩy nhỏ (15% thẻ) để nhường chỗ cho độ xoè.
+    const fit = (width - (n - 1) * MOBILE_STEP) / 1.3
+    card = Math.round(clampNum(Math.min(width * 0.46, fit), 96, 300))
+    push = Math.round(card * 0.15)
+  } else {
+    card = Math.round(clampNum(width * (width >= 1024 ? 0.22 : 0.3), 140, 300))
+    // Chừa chỗ cho khoảng đẩy ở hai mép để thẻ ngoài cùng khi bị đẩy vẫn nằm trong khung
+    push = Math.round(Math.min(card * 0.55, 160))
+  }
   const spread = n > 1 ? clampNum((width - card - 2 * push) / (n - 1), 18, card * 0.75) : 0
   const height = Math.round(card * 1.45)
 
